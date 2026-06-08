@@ -35,6 +35,14 @@ const AboutAuthor = () => {
     const targetCount = 12847;
     const duration = 2000;
 
+    const [readerCount, setReaderCount] = useState("...");
+    useEffect(() => {
+        fetch("https://raidhosn.goatcounter.com/counter/TOTAL.json")
+            .then(res => res.ok ? res.json() : Promise.reject())
+            .then(data => setReaderCount(data?.count ?? ""))
+            .catch(() => setReaderCount(""));
+    }, []);
+
     // Initialize count based on reduced motion preference
     const [count, setCount] = useState(() => prefersReducedMotion() ? targetCount : 0);
     const [hasAnimated, setHasAnimated] = useState(false);
@@ -228,13 +236,13 @@ const AboutAuthor = () => {
                             className="text-[clamp(2rem,6vw,3rem)] font-semibold text-[#4A9B9B] leading-none mb-2"
                             style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
                         >
-                            {formatNumber(count)}
+                            {readerCount}
                         </span>
                         <span className="text-[11px] uppercase tracking-[1.5px] font-medium text-[#64748B]" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
                             Readers
                         </span>
                         <span className="text-[12px] text-[#64748B] mt-1" style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}>
-                            since January 2006
+                            {t('about.readersSince')}
                         </span>
                     </div>
 
